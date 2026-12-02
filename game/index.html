@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Phase Relay</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./relay.css">
+  <script defer src="./src/audio.js"></script>
+  <script defer src="./src/world.js"></script>
+  <script defer src="./src/render.js"></script>
+  <script defer src="./src/main.js"></script>
+</head>
+<body>
+<main class="cabinet">
+  <header class="masthead">
+    <div class="wordmark"><span class="mark" aria-hidden="true">◈</span> PHASE RELAY</div>
+    <div class="utilities">
+      <button id="mute" type="button" aria-pressed="false">Sound on <kbd>M</kbd></button>
+      <button id="pause" type="button" disabled>Pause <kbd>P</kbd></button>
+    </div>
+  </header>
+
+  <div class="console">
+    <aside class="side">
+      <section class="panel" id="title">
+        <p class="eyebrow"><i></i> ORBITAL SIGNAL DEFENSE</p>
+        <h1>PHASE<br><em>RELAY</em></h1>
+        <p class="intro">Catch incoming signals on the orbital rail. Match their phase before they reach the beacon.</p>
+        <button id="start" class="primary" type="button">Start run <span>↵</span></button>
+        <p class="record" id="title-best"></p>
+      </section>
+
+      <section class="panel" id="playing" hidden>
+        <p class="eyebrow"><i></i> RELAY ONLINE</p>
+        <h2>Signal<br><em>lock.</em></h2>
+        <div class="meter">
+          <div><span>CHAIN</span><strong id="combo">—</strong></div>
+          <div class="track" id="chain-track"><b></b></div>
+          <p id="chain-note">Catch signals in succession.</p>
+        </div>
+        <div class="meter">
+          <div><span>DISCHARGE</span><strong id="charge">0 / 4</strong></div>
+          <div class="cells" id="cells"><b></b><b></b><b></b><b></b></div>
+          <p id="charge-note">Four catches charge a field clear.</p>
+        </div>
+        <p class="status" id="status"></p>
+      </section>
+
+      <section class="panel" id="paused" hidden>
+        <p class="eyebrow"><i></i> SIGNAL HELD</p>
+        <h2>Run<br><em>paused.</em></h2>
+        <button id="resume" class="primary" type="button">Resume <span>↵</span></button>
+        <button id="pause-restart" class="secondary" type="button">Restart run <kbd>R</kbd></button>
+      </section>
+
+      <section class="panel" id="over" hidden>
+        <p class="eyebrow damage"><i></i> BEACON LOST</p>
+        <h2>Signal<br><em>lost.</em></h2>
+        <div class="end-score"><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
+        <dl class="results">
+          <div><dt>Wave reached</dt><dd id="final-wave"></dd></div>
+          <div><dt>Signals caught</dt><dd id="final-catches"></dd></div>
+          <div><dt>Longest chain</dt><dd id="final-chain"></dd></div>
+          <div><dt>Best score</dt><dd id="final-best"></dd></div>
+        </dl>
+        <button id="retry" class="primary" type="button">Play again <span>↵</span></button>
+      </section>
+
+      <div class="controls" aria-label="Controls">
+        <div><span>Orbit</span><div><kbd>← →</kbd><small> / </small><kbd>Mouse</kbd></div></div>
+        <div><span>Flip phase</span><div><kbd>X</kbd><small> / </small><kbd>Left click</kbd></div></div>
+        <div><span>Discharge</span><div><kbd>Space</kbd><small> / </small><kbd>Right click</kbd></div></div>
+      </div>
+    </aside>
+
+    <section class="scope" aria-label="Relay scope">
+      <div class="hud">
+        <div><span>SCORE</span><strong id="score">000000</strong></div>
+        <div><span>WAVE</span><strong id="wave">01</strong></div>
+        <div class="hull"><span>INTEGRITY</span><strong id="lives" aria-label="3 lives">◆◆◆</strong></div>
+      </div>
+      <div class="field">
+        <canvas id="arena" width="800" height="600" aria-label="Orbital arena. Match incoming signals with the shield."></canvas>
+        <div class="field-caption"><span id="field-label">RELAY SCOPE</span><span id="wave-label">STANDBY</span></div>
+      </div>
+      <div class="scope-footer">
+        <span class="phase"><i class="diamond"></i> MINT <i class="triangle"></i> CORAL</span>
+        <span id="phase-label">SHIELD / MINT</span>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
